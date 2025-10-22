@@ -1,6 +1,5 @@
 const std = @import("std");
-
-pub fn dk() !void {}
+const mutil = @import("./mutil.zig");
 
 pub fn main() !void {
 
@@ -53,26 +52,17 @@ pub fn main() !void {
     }
 
     std.debug.print("Left Elements: \n", .{});
-    for (left.items) |x| {
-        std.debug.print("{},", .{x});
-    }
-    std.debug.print("\n", .{});
+    try mutil.printArrayList(left);
 
     std.debug.print("Right Elements: \n", .{});
-    for (right.items) |x| {
-        std.debug.print("{},", .{x});
-    }
-    std.debug.print("\n", .{});
+    try mutil.printArrayList(right);
 
     // sort each list
-    std.mem.sort(i32, left.items, {}, comptime std.sort.asc(i32));
-    std.mem.sort(i32, right.items, {}, comptime std.sort.asc(i32));
+    try mutil.sortAsc(left);
+    try mutil.sortAsc(right);
 
     std.debug.print("Right Sorted Elements: \n", .{});
-    for (right.items) |x| {
-        std.debug.print("{},", .{x});
-    }
-    std.debug.print("\n", .{});
+    try mutil.printArrayList(right);
 
     // create new diff list
     var diff_list: std.ArrayList(u32) = .empty;
